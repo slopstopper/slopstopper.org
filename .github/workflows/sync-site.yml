@@ -24,9 +24,25 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      # Credentials stay persisted here: the "Commit changes" step runs
-      # `git push` with the job's GITHUB_TOKEN.
+      # checkout falls back to the workflow token if ssh-key is empty, which
+      # would hide a missing secret until the push. Fail here instead.
+      - name: Require the deploy key
+        env:
+          HAS_KEY: ${{ secrets.SITE_DEPLOY_KEY != '' }}
+        run: |
+          if [ "$HAS_KEY" != "true" ]; then
+            echo "::error::SITE_DEPLOY_KEY secret is missing; the sync can't push to protected main (slopstopper.org #25)."
+            exit 1
+          fi
+
+      # Checks out over SSH with the repo's deploy key (#25), so the "Commit
+      # changes" step's `git push` authenticates as that key. main is
+      # protected, and the workflow token can't be a ruleset bypass actor; a
+      # deploy key can. The key works on this repo only and lives only in the
+      # SITE_DEPLOY_KEY secret.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ssh-key: ${{ secrets.SITE_DEPLOY_KEY }}
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
         with:
