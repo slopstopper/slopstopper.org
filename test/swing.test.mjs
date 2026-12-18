@@ -31,3 +31,16 @@ test("a tap adds energy in proportion to current speed, so rhythm reaches the st
   assert.match(js, /PUMP\s*=\s*0?\.[2-5]\d*/);
   assert.match(js, /omega \+= dir\*\(KICK \+ PUMP\*Math\.abs\(omega\)\)/);
 });
+
+// The bob is drawn after the .grab strip, so it sits on top of it. With
+// pointer-events:auto and no handler of its own, a click right on the diamond
+// was swallowed and the line did not move (reported 2026-12-18). The bob must
+// let pointer events through to .grab, which covers it and does the kick.
+test("the bob lets clicks through to the grab strip underneath", async () => {
+  const css = await readFile(new URL("../site.css", import.meta.url), "utf8");
+  const bob = css.match(/\.plumb \.bob\{([^}]*)\}/)?.[1] ?? "";
+  assert.match(bob, /pointer-events:none/, ".plumb .bob must not catch pointer events");
+  const grab = css.match(/\.plumb \.grab\{([^}]*)\}/)?.[1] ?? "";
+  assert.match(grab, /pointer-events:auto/);
+  assert.match(grab, /bottom:-\d+px/, ".grab must reach below the bob so it covers it");
+});

@@ -80,7 +80,7 @@ a{color:inherit; text-decoration:none}
 .plumb.tucked .grab,.plumb.tucked .bob{pointer-events:none}
 .plumb .string{position:absolute; top:0; bottom:34px; left:-1px; width:2px; border-radius:2px;
   background:linear-gradient(var(--hair-strong), var(--red) 55%, var(--red))}
-.plumb .bob{position:absolute; bottom:0; left:-8px; width:16px; height:34px; transition:transform .18s ease; pointer-events:auto; cursor:pointer;
+.plumb .bob{position:absolute; bottom:0; left:-8px; width:16px; height:34px; transition:transform .18s ease; pointer-events:none;   /* clicks fall through to .grab, which covers the bob and does the kick */
   filter:drop-shadow(0 3px 7px color-mix(in srgb, var(--red) 45%, transparent))}
 .plumb .grab{position:absolute; top:0; bottom:-14px; left:-24px; width:48px;
   pointer-events:auto; cursor:pointer; touch-action:pan-y}
