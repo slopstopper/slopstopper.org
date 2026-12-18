@@ -17,7 +17,20 @@ test("colophon claims only what is true", () => {
 });
 
 test("home page keeps the poem and the status line verbatim, and features plumb-line with Plumb peeking", () => {
-  assert.match(home, /Coherent doesn't mean it's <span class="k">correct<\/span>/);
+  // markup changed 2026-12-18 (negations in the text colour); the words themselves must not
+  // Each line is <span>…</span>; inside, only the known <span class="neg"> wrapper is allowed.
+  // Remove exactly those tokens (no tag-stripping regex) and require nothing else is left.
+  const inner = home.match(/<h1 class="epi">([\s\S]*?)<\/h1>/)?.[1] ?? "";
+  const poem = [...inner.matchAll(/^\s*<span>(.*)<\/span>\s*$/gm)]
+    .map((m) => m[1].replaceAll('<span class="neg">', "").replaceAll("</span>", ""));
+  for (const line of poem) assert.ok(!line.includes("<"), `unexpected markup in poem line: ${line}`);
+  assert.deepEqual(poem, [
+    "Coherent doesn't mean it's correct",
+    "Saying it's completed doesn't always mean it's been checked",
+    "Confidence doesn't mean it has provenance",
+    "It looks like it works — but does it have the right effect?",
+  ]);
+  assert.match(home, /Coherent <span class="neg">doesn't<\/span> mean it's correct/);
   assert.match(home, /None of this stops you from shipping <span class="s">slop<\/span>\. It just\s+makes it visible, attributable, and slightly embarrassing\./);
   assert.match(home, /<a class="tool featured" href="plumb-line\/">/);
   assert.match(home, /<!-- inline:assets\/plumb-peek\.svg -->/);
