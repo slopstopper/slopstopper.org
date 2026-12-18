@@ -58,3 +58,15 @@ test("the bob takes its colour from --red, not a hard-coded hex", async () => {
 test("the hero poem is set in red as a whole", () => {
   assert.match(block(".epi"), /color:var\(--red\)/);
 });
+
+// The poem mirrors the ≠ (owner, 2026-12-18): red lines, crossed by the
+// negation in the text colour (black on paper, white on ink), as the red
+// bars are crossed by the text-colour strike.
+test("the poem's negations are set in the text colour, the rest in red", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const poem = html.match(/<h1 class="epi">([\s\S]*?)<\/h1>/)?.[1] ?? "";
+  const negs = [...poem.matchAll(/<span class="neg">([^<]*)<\/span>/g)].map((m) => m[1]);
+  assert.deepEqual(negs, ["doesn't", "doesn't", "doesn't", "does it"]);
+  assert.doesNotMatch(poem, /class="k"/, "no single highlighted words left");
+  assert.match(block(".epi .neg"), /color:var\(--fg\)/);
+});
