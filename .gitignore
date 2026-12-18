@@ -3,3 +3,4 @@
 .claude/
 *.log
 .superpowers/
+.venv-brand/

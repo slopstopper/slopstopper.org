@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- Source of assets/social.png (1280×640). Rendered by scripts/brand/render.mjs;
+     edit here, then re-run it. Colours and fonts come from the site itself. -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../site.css">
+<style>
+  html,body{margin:0;width:1280px;height:640px;overflow:hidden}
+  body{background:var(--ink);color:var(--paper);font-family:var(--disp);position:relative;
+    /* site.css sets the dark theme by attribute; this card is always dark */
+    --red:var(--red-dark); --fg:var(--paper)}
+  .wm{position:absolute;left:58px;top:96px;width:712px}
+  .poem{position:absolute;left:80px;top:292px;margin:0;color:var(--red);font-weight:500;
+    font-size:50px;line-height:1.08;letter-spacing:-0.03em}
+  .poem span{display:block}
+  .poem .neg{display:inline;color:var(--fg)}
+  .sub{position:absolute;left:80px;top:432px;margin:0;width:620px;font-size:24px;line-height:1.4;
+    color:color-mix(in srgb,var(--paper) 70%,transparent);font-weight:500}
+  .line{position:absolute;left:1128px;top:0;width:2px;height:306px;background:linear-gradient(var(--ink),var(--red) 40%)}
+  .bob{position:absolute;left:1120px;top:300px;width:18px}
+  .bob path{fill:var(--red)}
+  .foot{position:absolute;left:80px;right:80px;bottom:34px;border-top:1px solid color-mix(in srgb,var(--paper) 16%,transparent);
+    padding-top:18px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:18px;
+    letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--paper) 58%,transparent)}
+  .foot b{font-weight:400;color:var(--red)}
+</style>
+<img class="wm" src="../../assets/logo-word-light.svg" alt="">
+<p class="poem">
+  <span>Coherent <span class="neg">doesn't</span> mean it's correct.</span>
+  <span>Confidence <span class="neg">doesn't</span> mean it has provenance.</span>
+</p>
+<p class="sub">Tools for checking what generative systems produce. Each works on its own; together they work as one system.</p>
+<div class="line"></div>
+<svg class="bob" viewBox="0 0 18 36"><path d="M9 0 L18 14 L9 36 L0 14 Z"/></svg>
+<div class="foot"><span>slopstopper.org</span><span>coherent <b>≠</b> correct</span><span>/plugin marketplace add slopstopper/marketplace</span></div>
