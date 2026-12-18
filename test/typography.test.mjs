@@ -44,3 +44,17 @@ test("root scale keeps growing past tablet widths", () => {
   assert.ok(capReachedAt >= 1200, `scale stops at ${Math.round(capReachedAt)}px; want ≥1200 (${fs})`);
   assert.ok(parseFloat(min) >= 1, `floor below 1rem: ${fs}`);
 });
+
+// The hero lines were white-space:nowrap above 820px and sized in vw while the
+// column stops at --maxw, so from ~1500px line 2 ran past the column, and at
+// 840px it overflowed by 7px (2026-12-18). They may wrap; they must not overflow.
+test("hero headline lines may wrap rather than overflow the column", () => {
+  assert.doesNotMatch(rule(".epi > span") ?? "", /white-space:nowrap/);
+});
+
+// Headings share the wordmark face; the body stays in Bricolage.
+test("headings use the shared heading face, body text does not", () => {
+  assert.match(css, /--head:"SpaceGrotesk"/);
+  for (const sel of ["h2", ".plh1", ".tool h3"]) assert.match(rule(sel) ?? "", /font-family:var\(--head\)/, sel);
+  assert.match(rule("body") ?? "", /font-family:var\(--disp\)/);
+});
