@@ -7,6 +7,8 @@
 @font-face{font-family:"Bricolage";src:url("fonts/bricolage-500.woff2") format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Bricolage";src:url("fonts/bricolage-700.woff2") format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Bricolage";src:url("fonts/bricolage-800.woff2") format("woff2");font-weight:800;font-display:swap}
+/* wordmark only: block, not swap, so a wider fallback never flashes in the logo */
+@font-face{font-family:"SpaceGrotesk";src:url("fonts/spacegrotesk-700.woff2") format("woff2");font-weight:700;font-display:block}
 @font-face{font-family:"PlexMono";src:url("fonts/plexmono-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"PlexMono";src:url("fonts/plexmono-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:"PlexMono";src:url("fonts/plexmono-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}

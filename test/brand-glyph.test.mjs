@@ -39,3 +39,30 @@ test("site.css fills the bars red and the strike in the text colour", async () =
   assert.match(css, /\.wm-plumb\{fill:var\(--fg\)\}/);
   assert.match(css, /\.wm-bar\{fill:var\(--red\)\}/);
 });
+
+// The wordmark was live text in "Arial 800". Windows files Arial Black under
+// the Arial family, so weight 800 resolved to it there; its wider glyphs ran
+// past the viewBox and the trailing "r" was clipped (2026-12-18). The logo now
+// uses a self-hosted face, and textLength pins "opstopper" to the width the
+// viewBox was measured for, so a fallback font is squeezed instead of cropped.
+for (const p of ["templates/header.html", "templates/footer.html", "index.html", "plumb-line/index.html", "privacy/index.html", "plumb-line/feedback/index.html"]) {
+  test(`${p}: wordmark uses the self-hosted face and a pinned width`, async () => {
+    const s = await read(p);
+    const texts = [...s.matchAll(/<text class="wm-letter"[^>]*>/g)].map((m) => m[0]);
+    assert.ok(texts.length >= 2, "wordmark text found");
+    for (const t of texts) {
+      assert.match(t, /font-family="SpaceGrotesk,/);
+      assert.match(t, /font-weight="700"/);
+    }
+    const word = [...s.matchAll(/<text class="wm-letter"[^>]*>opstopper</g)];
+    assert.ok(word.length >= 1);
+    for (const m of word) assert.match(m[0], /textLength="[\d.]+" lengthAdjust="spacingAndGlyphs"/);
+  });
+}
+
+test("site.css declares the wordmark face and the file ships", async () => {
+  const css = await read("site.css");
+  assert.match(css, /@font-face\{font-family:"SpaceGrotesk";src:url\("fonts\/spacegrotesk-700\.woff2"\)[^}]*font-weight:700/);
+  const font = await readFile(new URL("../fonts/spacegrotesk-700.woff2", import.meta.url));
+  assert.equal(font.subarray(0, 4).toString("latin1"), "wOF2");
+});
