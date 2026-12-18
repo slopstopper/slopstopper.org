@@ -18,8 +18,12 @@ test("colophon claims only what is true", () => {
 
 test("home page keeps the poem and the status line verbatim, and features plumb-line with Plumb peeking", () => {
   // markup changed 2026-12-18 (negations in the text colour); the words themselves must not
-  const poem = (home.match(/<h1 class="epi">([\s\S]*?)<\/h1>/)?.[1] ?? "")
-    .split(/<\/span>\s*<span>/).map((l) => l.replace(/<[^>]+>/g, "").trim());
+  // Each line is <span>…</span>; inside, only the known <span class="neg"> wrapper is allowed.
+  // Remove exactly those tokens (no tag-stripping regex) and require nothing else is left.
+  const inner = home.match(/<h1 class="epi">([\s\S]*?)<\/h1>/)?.[1] ?? "";
+  const poem = [...inner.matchAll(/^\s*<span>(.*)<\/span>\s*$/gm)]
+    .map((m) => m[1].replaceAll('<span class="neg">', "").replaceAll("</span>", ""));
+  for (const line of poem) assert.ok(!line.includes("<"), `unexpected markup in poem line: ${line}`);
   assert.deepEqual(poem, [
     "Coherent doesn't mean it's correct",
     "Saying it's completed doesn't always mean it's been checked",
