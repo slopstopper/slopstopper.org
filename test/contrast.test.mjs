@@ -7,7 +7,8 @@ import { readFile } from "node:fs/promises";
 // tuned per theme so the ≠, the bob, labels, the poem and text on red all
 // match each other and pass. Values are read from site.css, not restated here.
 const css = await readFile(new URL("../site.css", import.meta.url), "utf8");
-const block = (sel) => css.match(new RegExp(`${sel.replace(/[[\]"=]/g, "\\$&")}\\{([^}]*)\\}`))?.[1] ?? "";
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");   // every regex metacharacter, backslash included
+const block = (sel) => css.match(new RegExp(`${esc(sel)}\\{([^}]*)\\}`))?.[1] ?? "";
 const val = (blk, name) => blk.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})`))?.[1];
 
 const lum = (hex) => {
