@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Source of assets/social-plumb-line.png (1280×640). Rendered by scripts/brand/render.mjs;
+     edit here, then re-run it. Colours and fonts come from the site itself.
+     The logo is assets/plumb-line-logo-dark.svg, an unmodified copy of docs/logo-dark.svg
+     in slopstopper/plumb-line. That repo holds the master: if the logo changes there,
+     copy it over again rather than editing the copy. -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../site.css">
+<style>
+  html,body{margin:0;width:1280px;height:640px;overflow:hidden}
+  body{background:var(--ink);color:var(--paper);font-family:var(--disp);position:relative;
+    /* this card is always dark */
+    --red:var(--red-dark); --fg:var(--paper)}
+  .logo{position:absolute;left:80px;top:56px;height:444px}
+  .col{position:absolute;left:430px;top:0;right:80px}
+  .wm{position:absolute;left:-22px;top:62px;width:240px}
+  h1{position:absolute;left:0;top:168px;margin:0;font-family:var(--head);font-weight:700;
+    font-size:124px;line-height:1;letter-spacing:-.025em}
+  .line{position:absolute;left:0;top:330px;margin:0;width:700px;font-family:var(--head);font-weight:700;
+    font-size:50px;line-height:1.1;letter-spacing:-.02em;color:var(--red)}
+  .foot{position:absolute;left:80px;right:80px;bottom:34px;border-top:1px solid color-mix(in srgb,var(--paper) 16%,transparent);
+    padding-top:18px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:18px;
+    letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--paper) 58%,transparent)}
+</style>
+<img class="logo" src="../../assets/plumb-line-logo-dark.svg" alt="">
+<div class="col">
+  <img class="wm" src="../../assets/logo-word-light.svg" alt="">
+  <h1>plumb-line</h1>
+  <p class="line">So you'll know it's dirty before it's a decision.</p>
+</div>
+<div class="foot"><span>slopstopper.org/plumb-line</span><span>/plugin install plumb-line@slopstopper</span></div>
