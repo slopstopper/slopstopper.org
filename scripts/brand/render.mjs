@@ -5,7 +5,7 @@
 //   assets/favicon-512.png  <- assets/favicon.svg
 //   assets/mark.png         <- assets/mark.svg
 //   assets/social.png       <- scripts/brand/social.html
-// assets/social-plumb-line.png has no source here yet and is left alone.
+//   assets/social-plumb-line.png <- scripts/brand/social-plumb-line.html
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -20,6 +20,7 @@ const jobs = [
   { src: "assets/favicon.svg", out: "assets/favicon-512.png", w: 512, h: 512 },
   { src: "assets/mark.svg", out: "assets/mark.png", w: 512, h: 512 },
   { src: "scripts/brand/social.html", out: "assets/social.png", w: 1280, h: 640 },
+  { src: "scripts/brand/social-plumb-line.html", out: "assets/social-plumb-line.png", w: 1280, h: 640 },
 ];
 
 const browser = await chromium.launch();
