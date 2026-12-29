@@ -3,8 +3,10 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 // The ≠ glyph, variant F (2026-09-24): red `=` bars (h16) drawn first, the
-// text-colour strike (w21) drawn on top. Masters live in slopstopper/.github
-// profile/; every copy here must carry the same geometry and order.
+// text-colour strike (w21) drawn on top. The standalone files are generated
+// here (scripts/brand/), and the org profile in slopstopper/.github is written
+// from them by scripts/brand/profile.mjs; every copy must carry the same
+// geometry and order.
 const read = (p) => readFile(new URL(`../${p}`, import.meta.url), "utf8");
 
 const BAR = /<rect[^>]*y="37\.5"[^>]*height="16"[^>]*\/>\s*<rect[^>]*y="60\.5"[^>]*height="16"[^>]*\/>\s*<rect[^>]*width="21"[^>]*rotate\(24 50 57\)/;
