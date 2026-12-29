@@ -10,19 +10,13 @@ font is loaded from a third party.
 | `bricolage-400.woff2` | Bricolage Grotesque 400 | `OFL-bricolage.txt` |
 | `bricolage-500.woff2` | Bricolage Grotesque 500 | `OFL-bricolage.txt` |
 | `bricolage-700.woff2` | Bricolage Grotesque 700 | `OFL-bricolage.txt` |
-| `bricolage-800.woff2` | Bricolage Grotesque 800 | `OFL-bricolage.txt` |
 | `plexmono-400.woff2` | IBM Plex Mono 400 | `OFL-plexmono.txt` |
-| `plexmono-400-italic.woff2` | IBM Plex Mono 400 italic | `OFL-plexmono.txt` |
 | `plexmono-600.woff2` | IBM Plex Mono 600 | `OFL-plexmono.txt` |
 | `spacegrotesk-700.woff2` | Space Grotesk 700 | `OFL-spacegrotesk.txt` |
 
 What each family is for: Bricolage is the body text (`--disp` in `site.css`),
 Plex Mono the labels, code and footer (`--mono`), Space Grotesk the wordmark
 and headings (`--head`).
-
-`bricolage-800` and `plexmono-400-italic` are declared in `site.css`, but as of
-2026-12-29 no rule or page asks for weight 800 or italic, so browsers never
-download them. They are kept until someone decides to remove them.
 
 Each `@font-face` rule that loads these is at the top of `site.css`.
 
