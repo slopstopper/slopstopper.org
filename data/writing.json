@@ -2,6 +2,12 @@
   "source": "slopstopper/plumb-line:docs/content",
   "pieces": [
     {
+      "date": "2026-12-30",
+      "slug": "plumb-line-0.13.0-plain-words",
+      "title": "plumb-line 0.13.0 — plain words",
+      "url": "https://github.com/slopstopper/plumb-line/blob/main/docs/content/2026-12-30-plumb-line-0.13.0-plain-words.md"
+    },
+    {
       "date": "2026-10-03",
       "slug": "plumb-line-0.12.1-twins-and-tests-tidy",
       "title": "plumb-line 0.12.1 — twins and tests tidy",
